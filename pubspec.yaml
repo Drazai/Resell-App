@@ -33,6 +33,9 @@ dependencies:
 
 
   cupertino_icons: ^1.0.6
+  firebase_auth:
+  firebase_core:
+  cloud_firestore:
   flutter_svg:
   flutter_bloc:
   dartz:

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "333819036477",
+    "project_id": "tstink-043bz",
+    "storage_bucket": "tstink-043bz.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:333819036477:android:11832da6fa34d020e13b54",
+        "android_client_info": {
+          "package_name": "com.example.testing"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCq3AMvKn1DeUKpbmfWwkmXwtDI64RtFO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

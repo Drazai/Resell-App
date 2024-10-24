@@ -1,15 +1,24 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:testing/common/helper/navigator/app_navigator.dart';
+import 'package:testing/common/widgets/appbar/app_bar.dart';
 import 'package:testing/common/widgets/button/app_button.dart';
+import 'package:testing/data/auth/models/user_signin_req.dart';
+import 'package:testing/presentation/auth/pages/enter_pass.dart';
+import 'package:testing/presentation/auth/pages/signup.dart';
 
 class SigningPage extends StatelessWidget {
-  const SigningPage({super.key});
+  SigningPage({super.key});
+  final TextEditingController _emailCon = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: const BasicAppbar(
+        hideBack: true,
+      ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 80),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -41,23 +50,38 @@ class SigningPage extends StatelessWidget {
 
   Widget _emailPlaceHolder(BuildContext context) {
     return TextField(
-      decoration: InputDecoration(hintText: 'Enter EMAIL'),
+      controller: _emailCon,
+      decoration: const InputDecoration(hintText: 'Enter EMAIL'),
     );
   }
 
   Widget _continueButton(BuildContext context) {
-    return BasicAppButton(onPressed: () {}, title: 'Continue');
+    return BasicAppButton(
+        onPressed: () {
+          AppNavigator.push(
+            context,
+            EnterPass(
+              signinReq: UserSigninReq(
+                email: _emailCon.text,
+              ),
+            ),
+          );
+        },
+        title: 'Continue');
   }
 
   Widget _createNewAcc(BuildContext context) {
     return RichText(
       text: TextSpan(
         children: [
-          TextSpan(text: 'New?'),
+          const TextSpan(text: 'New?'),
           TextSpan(
             text: 'Crete now',
-            recognizer: TapGestureRecognizer()..onTap = () {},
-            style: TextStyle(
+            recognizer: TapGestureRecognizer()
+              ..onTap = () {
+                AppNavigator.push(context, SignupPage());
+              },
+            style: const TextStyle(
               fontWeight: FontWeight.bold,
             ),
           ),
