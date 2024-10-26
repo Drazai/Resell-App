@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:testing/core/configs/theme/app_theme.dart';
 import 'package:testing/presentation/splash/bloc/splash_cubit.dart';
 import 'package:testing/presentation/splash/pages/splash.dart';
+import 'package:testing/service_locator.dart';
 
 import 'firebase_options.dart';
 
@@ -12,6 +13,7 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  await initializeDependecies();
   runApp(const MyApp());
 }
 

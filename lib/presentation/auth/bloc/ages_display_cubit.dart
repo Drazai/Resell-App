@@ -10,9 +10,12 @@ class AgesDisplayCubit extends Cubit<AgesDisplayState> {
   void displayAges() async {
     var returnedData = await sl<GetAgesUseCase>().call();
 
-    returnedData.fold((message) {
+    returnedData.fold(
+        //LEFT
+        (message) {
       emit(AgesLoadFailure(message: message));
-    }, (data) {
+    }, //RIGHT
+        (data) {
       emit(AgesLoaded(ages: data));
     });
   }

@@ -11,9 +11,13 @@ class ButtonStateCubit extends Cubit<ButtonState> {
     emit(ButtonLoadingState());
     try {
       Either returnedData = await usecase.call(params: params);
-      returnedData.fold((error) {
+      returnedData.fold(
+          //left
+          (error) {
         emit(ButtonFailureState(errorMessage: error));
-      }, (data) {
+      },
+          //right
+          (data) {
         emit(ButtonSuccessState());
       });
     } catch (e) {

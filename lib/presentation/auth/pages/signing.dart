@@ -74,7 +74,7 @@ class SigningPage extends StatelessWidget {
     return RichText(
       text: TextSpan(
         children: [
-          const TextSpan(text: 'New?'),
+          const TextSpan(text: 'New?  '),
           TextSpan(
             text: 'Crete now',
             recognizer: TapGestureRecognizer()

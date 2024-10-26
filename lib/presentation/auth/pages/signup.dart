@@ -20,33 +20,36 @@ class SignupPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const BasicAppbar(),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 40),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 40,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _siginText(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             _firstNamePlaceHolder(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             _lastNamePlaceHolder(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             _emailPlaceHolder(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             _passwordPlaceHolder(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             _continueButton(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             _createNewAcc(context)
