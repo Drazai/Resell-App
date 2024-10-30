@@ -6,6 +6,7 @@ import 'package:testing/common/helper/navigator/app_navigator.dart';
 import 'package:testing/common/widgets/appbar/app_bar.dart';
 import 'package:testing/common/widgets/button/basic_reactive_button.dart';
 import 'package:testing/domain/auth/usecases/send_password_reset_email.dart';
+import 'package:testing/presentation/auth/pages/password_reset_email.dart';
 
 class ForgotPasswordPage extends StatelessWidget {
   ForgotPasswordPage({super.key});
@@ -30,7 +31,7 @@ class ForgotPasswordPage extends StatelessWidget {
 
             if (state is ButtonSuccessState) {
               AppNavigator.push(context,
-                  ForgotPasswordPage()); // const PasswordResetEmailPage()
+                  const PasswordResetEmailPage()); // const PasswordResetEmailPage()
             }
           },
           child: Padding(

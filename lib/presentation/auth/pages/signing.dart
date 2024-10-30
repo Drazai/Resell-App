@@ -23,15 +23,15 @@ class SigningPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _siginText(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             _emailPlaceHolder(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             _continueButton(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             _createNewAcc(context)
@@ -42,7 +42,7 @@ class SigningPage extends StatelessWidget {
   }
 
   Widget _siginText(BuildContext context) {
-    return Text(
+    return const Text(
       'Sign In',
       style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
     );
@@ -62,7 +62,7 @@ class SigningPage extends StatelessWidget {
             context,
             EnterPass(
               signinReq: UserSigninReq(
-                email: _emailCon.text,
+                email: _emailCon.text, //email controller
               ),
             ),
           );

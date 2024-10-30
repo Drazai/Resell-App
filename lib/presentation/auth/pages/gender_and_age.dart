@@ -100,7 +100,6 @@ class GenderAndAgeSelectionPage extends StatelessWidget {
           const SizedBox(
             width: 20,
           ),
-          genderTile(context, 3, 'Binary'),
         ],
       );
     });

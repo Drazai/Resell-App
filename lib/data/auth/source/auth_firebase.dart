@@ -41,14 +41,14 @@ class AuthFirebaseServiceImplement extends AuthFirebaseService {
         },
       );
       return const Right(
-        'Sign Up suckess',
+        'Sign Up success',
       );
     } on FirebaseAuthException catch (e) {
       String message = '';
-      if (e.code == 'weak assword') {
+      if (e.code == 'weak password') {
         message = 'The password provided is too weak';
       } else if (e.code == 'email used') {
-        message = 'An acc alread exist';
+        message = 'An acc already exist';
       }
 
       return Left(message);
@@ -67,29 +67,11 @@ class AuthFirebaseServiceImplement extends AuthFirebaseService {
   }
 
   @override
-  Future<Either> getUser() {
-    // TODO: implement getUser
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<bool> isLoggedIn() {
-    // TODO: implement isLoggedIn
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<Either> sendPasswordResetEmail(String email) {
-    // TODO: implement sendPasswordResetEmail
-    throw UnimplementedError();
-  }
-
-  @override
   Future<Either> signin(UserSigninReq user) async {
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(
           email: user.email!, password: user.password!);
-      return const Right('Sign in was successfull');
+      return const Right('Sign in was successful');
     } on FirebaseAuthException catch (e) {
       String message = '';
 
@@ -100,6 +82,40 @@ class AuthFirebaseServiceImplement extends AuthFirebaseService {
       }
 
       return Left(message);
+    }
+  }
+
+  @override
+  Future<Either> sendPasswordResetEmail(String email) async {
+    try {
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+      return const Right('Password reset sent to email');
+    } catch (e) {
+      return left('Please try again');
+    }
+  }
+
+  @override
+  Future<bool> isLoggedIn() async {
+    if (FirebaseAuth.instance.currentUser != null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  @override
+  Future<Either> getUser() async {
+    try {
+      var currentUser = FirebaseAuth.instance.currentUser;
+      var userData = await FirebaseFirestore.instance
+          .collection('Users')
+          .doc(currentUser?.uid)
+          .get()
+          .then((value) => value.data());
+      return right(userData);
+    } catch (e) {
+      return const Left('Please try again');
     }
   }
 }

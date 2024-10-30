@@ -75,12 +75,14 @@ class EnterPass extends StatelessWidget {
 
   Widget _passwordPlaceHolder(BuildContext context) {
     return TextField(
-      decoration: InputDecoration(hintText: 'Enter Password'),
+      controller: _passwordCon,
+      decoration: const InputDecoration(hintText: 'Enter Password'),
     );
   }
 
   Widget _continueButton(BuildContext context) {
     return Builder(
+      //build new context
       builder: (context) {
         return BasicReactiveButton(
             onPressed: () {
