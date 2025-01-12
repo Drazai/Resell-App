@@ -8,4 +8,8 @@ class ImageDisplayHelper {
   static String generateProductImageURL(String title) {
     return AppUrl.productImage + title + AppUrl.alt;
   }
+
+  static String generateResellProductImageURL(String title) {
+    return AppUrl.resellProductImage + title + AppUrl.alt;
+  }
 }

@@ -18,7 +18,7 @@ class SigningPage extends StatelessWidget {
         hideBack: true,
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 40),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -51,7 +51,7 @@ class SigningPage extends StatelessWidget {
   Widget _emailPlaceHolder(BuildContext context) {
     return TextField(
       controller: _emailCon,
-      decoration: const InputDecoration(hintText: 'Enter EMAIL'),
+      decoration: const InputDecoration(hintText: 'Enter Email'),
     );
   }
 
@@ -74,15 +74,15 @@ class SigningPage extends StatelessWidget {
     return RichText(
       text: TextSpan(
         children: [
-          const TextSpan(text: 'New?  '),
+          const TextSpan(text: "Don't have an account yet?  "),
           TextSpan(
-            text: 'Crete now',
+            text: 'Create now',
             recognizer: TapGestureRecognizer()
               ..onTap = () {
                 AppNavigator.push(context, SignupPage());
               },
             style: const TextStyle(
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w900,
             ),
           ),
         ],

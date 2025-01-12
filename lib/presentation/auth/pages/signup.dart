@@ -83,7 +83,7 @@ class SignupPage extends StatelessWidget {
   Widget _emailPlaceHolder(BuildContext context) {
     return TextField(
       controller: _emailCon,
-      decoration: const InputDecoration(hintText: 'Enter EMAIL'),
+      decoration: const InputDecoration(hintText: 'Enter Email'),
     );
   }
 

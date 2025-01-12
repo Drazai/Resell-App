@@ -11,13 +11,14 @@ class UserModel {
   final String image;
   final int gender;
 
-  UserModel(
-      {required this.userId,
-      required this.firstName,
-      required this.lastName,
-      required this.email,
-      required this.image,
-      required this.gender});
+  UserModel({
+    required this.userId,
+    required this.firstName,
+    required this.lastName,
+    required this.email,
+    required this.image,
+    required this.gender,
+  });
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{

@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:testing/common/bloc/categories/categories_display_cubit.dart';
 import 'package:testing/common/bloc/categories/categories_display_state.dart';
 import 'package:testing/common/helper/images/image_display.dart';
+import 'package:testing/common/helper/navigator/app_navigator.dart';
 import 'package:testing/domain/category/entity/category.dart';
+import 'package:testing/presentation/all_categories/pages/all_categories.dart';
 
 class Categories extends StatelessWidget {
   const Categories({super.key});
@@ -35,30 +37,32 @@ class Categories extends StatelessWidget {
   }
 
   Widget _seaAll(BuildContext context) {
-    return const Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          '   Categories',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text(
+            'Categories',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
           ),
-        ),
-        Text(
-          'See All    ',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
-        )
-      ],
+          GestureDetector(
+            onTap: () {
+              AppNavigator.push(context, const AllCategoriesPage());
+            },
+            child: const Text(
+              'See All',
+              style: TextStyle(fontWeight: FontWeight.w400, fontSize: 16),
+            ),
+          )
+        ],
+      ),
     );
   }
 
   Widget _categories(List<CategoryEntity> categories) {
     return SizedBox(
-      height: 100,
+      height: 110,
       child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -66,8 +70,8 @@ class Categories extends StatelessWidget {
             return Column(
               children: [
                 Container(
-                  height: 60,
-                  width: 60,
+                  height: 70,
+                  width: 73,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: Colors.white,
@@ -86,7 +90,7 @@ class Categories extends StatelessWidget {
                 Text(
                   categories[index].title,
                   style: const TextStyle(
-                      fontWeight: FontWeight.w400, fontSize: 14),
+                      fontWeight: FontWeight.w400, fontSize: 15),
                 )
               ],
             );

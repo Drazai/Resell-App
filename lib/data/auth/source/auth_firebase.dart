@@ -25,7 +25,7 @@ class AuthFirebaseServiceImplement extends AuthFirebaseService {
       );
 
       await FirebaseFirestore.instance
-          .collection('Users')
+          .collection('Users') //pengguna
           .doc(
             returnedData.user!.uid,
           )

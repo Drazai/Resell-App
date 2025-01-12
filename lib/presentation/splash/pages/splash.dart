@@ -20,7 +20,7 @@ class SplashPage extends StatelessWidget {
           AppNavigator.pushReplacement(context, SigningPage());
         }
         if (state is Authenticated) {
-          AppNavigator.pushReplacement(context, const HomePage());
+          AppNavigator.pushReplacement(context, HomePage());
         }
       },
       child: Scaffold(

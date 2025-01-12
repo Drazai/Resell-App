@@ -100,7 +100,7 @@ class EnterPass extends StatelessWidget {
     return RichText(
       text: TextSpan(
         children: [
-          TextSpan(text: 'Forgor?  '),
+          const TextSpan(text: 'Forgor?  '),
           TextSpan(
             text: 'Reset',
             recognizer: TapGestureRecognizer()
